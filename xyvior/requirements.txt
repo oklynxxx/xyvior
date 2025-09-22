@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+jinja2
+motor
+pydantic
+pydantic-settings
+python-dotenv
+openai
+aiohttp
+markdown

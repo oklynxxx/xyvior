@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Dive: {{ topic }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+    <style>
+        /* Add specific styles for the deep dive page */
+        body {
+            overflow: auto; /* Allow scrolling for long articles */
+        }
+        .deep-dive-container {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .deep-dive-container h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        .deep-dive-container p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: white;
+            text-decoration: none;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">←</a>
+    <div class="deep-dive-container">
+        <h1>{{ topic }}</h1>
+        <div id="deep-dive-content">
+            {{ content|safe }}
+        </div>
+    </div>
+</body>
+</html>

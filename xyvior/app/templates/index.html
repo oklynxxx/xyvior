@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+<body>
+    <div id="feed-container">
+        {% for lesson in lessons %}
+        <div class="lesson" data-lesson-id="{{ lesson.id }}" data-topic="{{ lesson.topic }}">
+            <div class="lesson-content">
+                <h1>{{ lesson.topic }}</h1>
+                <p>{{ lesson.content }}</p>
+            </div>
+            <div class="actions">
+                <button class="action-btn deep-dive-btn" title="Go Deeper">🚀</button>
+                <button class="action-btn chat-btn" title="Ask a question">💬</button>
+                <button class="action-btn like-btn" title="Like">❤️</button>
+            </div>
+            <div class="chat-panel">
+                <div class="chat-history"></div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" placeholder="Ask a question...">
+                    <button class="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+</body>
+</html>
